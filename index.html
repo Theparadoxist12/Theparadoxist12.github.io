@@ -7,9 +7,7 @@
 <title>IUDICIUM | The Paradoxist</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -72,6 +70,7 @@ button {
     padding: 10px 24px;
     cursor: pointer;
     letter-spacing: 2px;
+    font-family: Georgia, serif;
 }
 
 button:hover {
@@ -79,13 +78,8 @@ button:hover {
     color: #101014;
 }
 
-.screen {
-    display: none;
-}
-
-.screen.active {
-    display: block;
-}
+.screen { display: none; }
+.screen.active { display: block; }
 
 .cipher {
     font-size: 12px;
@@ -118,6 +112,29 @@ button:hover {
     color: #ded8ce;
 }
 
+.release {
+    display: none;
+    margin-top: 45px;
+    animation: appear 2s ease;
+}
+
+.release.visible { display: block; }
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.record { margin-top: 45px; }
+
+.account { margin: 35px 0; }
+
+.record-end {
+    text-align: center;
+    margin-top: 55px;
+    line-height: 2.5;
+}
+
 footer {
     margin-top: 100px;
     color: #625d57;
@@ -126,9 +143,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cipher {
-        animation: none;
-    }
+    .cipher, .release { animation: none; }
 }
 </style>
 </head>
@@ -140,9 +155,7 @@ footer {
 <section id="opening" class="screen active">
 
 <div class="small">THE PARADOXIST PRESENTS</div>
-
 <h1>IUDICIUM</h1>
-
 <p class="small">AN INQUIRY INTO THE UNRELIABILITY OF TRUTH</p>
 
 <hr>
@@ -161,40 +174,32 @@ merely familiar arrangements of something
 we do not yet understand.
 </p>
 
-<p class="small">
-Some things are not meant to be corrected.
-</p>
+<p class="small">Some things are not meant to be corrected.</p>
 
 <hr>
 
 <label class="small" for="firstPassword">PASSWORD</label>
 
-<input
-    id="firstPassword"
-    type="text"
-    placeholder="enter sequence"
-    autocomplete="off"
-    spellcheck="false"
->
+<input id="firstPassword" type="text"
+placeholder="enter sequence" autocomplete="off"
+spellcheck="false">
 
 <div class="cipher">
-A = 12 &nbsp; B = 13 &nbsp; C = 14 &nbsp; ... 
+A = 12 &nbsp; B = 13 &nbsp; C = 14 &nbsp; ...
 </div>
 
 <br>
 
 <button onclick="enterNihilos()">ENTER</button>
-
 <p id="firstMessage" class="message"></p>
 
 </section>
 
 
-<!-- NIHILOS: THE DISTRACTION -->
+<!-- NIHILOS -->
 <section id="nihilos" class="screen">
 
 <div class="small">ARCHIVE 002</div>
-
 <h1>NIHILOS</h1>
 
 <hr>
@@ -226,21 +231,15 @@ ABSENCE
 
 <label class="small" for="mann">MANN</label>
 
-<input
-    id="mann"
-    type="text"
-    placeholder="nothing"
-    autocomplete="off"
-    spellcheck="false"
->
+<input id="mann" type="text"
+placeholder="nothing" autocomplete="off"
+spellcheck="false">
 
 <button onclick="enterMann()">↳</button>
 
 <p id="mannMessage" class="message"></p>
 
-<footer>
-THE RECORD IS INCOMPLETE.
-</footer>
+<footer>THE RECORD IS INCOMPLETE.</footer>
 
 </section>
 
@@ -249,18 +248,12 @@ THE RECORD IS INCOMPLETE.
 <section id="countdown" class="screen">
 
 <div class="small">ARCHIVE 003 · RESTRICTED</div>
-
 <h1>THE INTERVAL</h1>
 
 <hr>
 
-<p>
-You were not supposed to arrive here.
-</p>
-
-<p>
-The next record has not yet been released.
-</p>
+<p>You were not supposed to arrive here.</p>
+<p>The next record has not yet been released.</p>
 
 <div id="timer" class="count">-- : -- : --</div>
 
@@ -268,31 +261,103 @@ The next record has not yet been released.
 THE RECORD REMAINS SEALED.
 </p>
 
+<div id="release" class="release">
+
+<hr>
+
+<h2>YOU HAVE ARRIVED.</h2>
+
+<p>But arrival is not discovery.</p>
+
+<p class="small">ONE RECORD HAS BEEN MADE AVAILABLE.</p>
+
+<br>
+
+<button onclick="showScreen('record003')">
+OPEN RECORD 003
+</button>
+
+</div>
+
+<footer>IUDICIUM · THE PARADOXIST</footer>
+
+</section>
+
+
+<!-- RECORD 003 -->
+<section id="record003" class="screen">
+
+<div class="small">IUDICIUM ARCHIVE</div>
+<h1>THE WITNESS</h1>
+
+<p class="small">
+DOCUMENT 003 · CLASSIFICATION: UNDETERMINED
+</p>
+
+<hr>
+
+<p>
+Three statements have been recovered.
+Their origins remain uncertain.
+Their contents, however, have been preserved.
+</p>
+
+<div class="record">
+
+<div class="account">
+<div class="small">ACCOUNT A</div>
+<p>The witness remembers entering an empty room.</p>
+</div>
+
+<hr>
+
+<div class="account">
+<div class="small">ACCOUNT B</div>
+<p>The witness remembers finding someone already inside.</p>
+</div>
+
+<hr>
+
+<div class="account">
+<div class="small">ACCOUNT C</div>
+<p>The witness insists that neither event occurred.</p>
+</div>
+
+</div>
+
+<hr>
+
+<p>All three accounts bear the same signature.</p>
+<p>All three are dated differently.</p>
+
+<div class="record-end">
+<h2>WHO WAS THE WITNESS?</h2>
+<p class="small">END OF RECORD 003</p>
+</div>
+
 <footer>
-IUDICIUM · THE PARADOXIST
+IUDICIUM · THE PARADOXIST<br>
+ARCHIVE STATUS: OPEN
 </footer>
 
 </section>
 
 </main>
 
+
 <script>
 
-// The four deliberately inserted letters:
-// A, A, I, A
-
+// Hidden letters: A, A, I, A
 const hiddenLetters = ["A", "A", "I", "A"];
 
 // A = 12, B = 13 ... Z = 37
-
 const secretCode = hiddenLetters
     .map(letter => letter.charCodeAt(0) - 65 + 12)
     .join("");
 
-// First gate: enter NIHILOS
 
+// FIRST GATE
 function enterNihilos() {
-
     const entered =
         document.getElementById("firstPassword").value.trim();
 
@@ -304,10 +369,9 @@ function enterNihilos() {
     }
 }
 
-// Second gate: find the tiny MANN field
 
+// SECOND GATE
 function enterMann() {
-
     const entered =
         document.getElementById("mann").value.trim();
 
@@ -320,55 +384,61 @@ function enterMann() {
     }
 }
 
-// Switch between sections
 
+// SCREEN SWITCHING
 function showScreen(id) {
-
     document.querySelectorAll(".screen").forEach(section => {
         section.classList.remove("active");
     });
 
     document.getElementById(id).classList.add("active");
-
     window.scrollTo(0, 0);
 }
 
-// COUNTDOWN
-// Change this date to your chosen reveal date.
-// Current example: 12 December 2027, 12:12 IST.
 
-const targetDate = new Date(
-    "2027-12-12T12:12:12+05:30"
-).getTime();
+// TEMPORARY TEST DATE
+// This makes the countdown expire immediately.
+// Restore the real date after testing.
+
+const targetDate = Date.now() - 1000;
 
 let countdownInterval;
 
-function startCountdown() {
+function releaseRecord() {
+    document.getElementById("timer").style.display = "none";
 
+    document.getElementById("targetText").textContent =
+        "THE INTERVAL HAS ENDED.";
+
+    document.getElementById("release").classList.add("visible");
+
+    clearInterval(countdownInterval);
+}
+
+
+function startCountdown() {
     clearInterval(countdownInterval);
 
     function updateTimer() {
-
         const distance = targetDate - Date.now();
 
         if (distance <= 0) {
-            document.getElementById("timer").textContent =
-                "00 : 00 : 00";
-
-            document.getElementById("targetText").textContent =
-                "THE INTERVAL HAS ENDED.";
-
-            clearInterval(countdownInterval);
+            releaseRecord();
             return;
         }
 
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const days = Math.floor(
+            distance / (1000 * 60 * 60 * 24)
+        );
+
         const hours = Math.floor(
             (distance / (1000 * 60 * 60)) % 24
         );
+
         const minutes = Math.floor(
             (distance / (1000 * 60)) % 60
         );
+
         const seconds = Math.floor(
             (distance / 1000) % 60
         );
@@ -385,4 +455,3 @@ function startCountdown() {
 
 </body>
 </html>
-
