@@ -1,41 +1,388 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Paradoxist</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IUDICIUM | The Paradoxist</title>
 
-    <style>
-        body {
-            background-color: #101014;
-            color: #e8e5df;
-            font-family: Georgia, serif;
-            text-align: center;
-            padding: 100px 20px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            font-size: 48px;
-            letter-spacing: 3px;
-        }
+body {
+    margin: 0;
+    background: #101014;
+    color: #ded8ce;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+}
 
-        p {
-            color: #aaa5a0;
-            font-size: 18px;
-        }
+main {
+    max-width: 720px;
+    margin: 100px auto;
+    padding: 30px;
+}
 
-        .line {
-            width: 60px;
-            border-top: 1px solid #aaa5a0;
-            margin: 30px auto;
-        }
-    </style>
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 5px;
+}
+
+h2 {
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+p {
+    line-height: 2;
+    color: #aaa39a;
+}
+
+.small {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #80786e;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #39363a;
+    margin: 35px 0;
+}
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    padding: 12px;
+    margin: 12px 0;
+    background: transparent;
+    border: 1px solid #514b45;
+    color: #eee;
+    font-family: Georgia, serif;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #80786e;
+    color: #ded8ce;
+    padding: 10px 24px;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: #ded8ce;
+    color: #101014;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.cipher {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #b5a18a;
+    animation: flicker 2.5s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+#mann {
+    width: 110px;
+    padding: 7px;
+    font-size: 12px;
+}
+
+.message {
+    font-size: 12px;
+    color: #b5a18a;
+    min-height: 20px;
+}
+
+.count {
+    font-size: 38px;
+    letter-spacing: 5px;
+    margin: 40px 0;
+    color: #ded8ce;
+}
+
+footer {
+    margin-top: 100px;
+    color: #625d57;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cipher {
+        animation: none;
+    }
+}
+</style>
 </head>
 
 <body>
-    <h1>The Paradoxist</h1>
-    <div class="line"></div>
-    <p>A little corner of the internet.</p>
-    <p>Established 12/12/12.</p>
+<main>
+
+<!-- FIRST PAGE -->
+<section id="opening" class="screen active">
+
+<div class="small">THE PARADOXIST PRESENTS</div>
+
+<h1>IUDICIUM</h1>
+
+<p class="small">AN INQUIRY INTO THE UNRELIABILITY OF TRUTH</p>
+
+<hr>
+
+<p>
+My life is a rather ordinaary affaiar.
+It entails the story of myseilf, my relations
+and my achievements, of which I am perhaps
+too boastful. You may even wondaer how on
+earth I might have done this absolute nonsense
+of a thing.
+
+Perhaps the world is not quite what it appears
+to be. Perhaps the things we call reality are
+merely familiar arrangements of something
+we do not yet understand.
+</p>
+
+<p class="small">
+Some things are not meant to be corrected.
+</p>
+
+<hr>
+
+<label class="small" for="firstPassword">PASSWORD</label>
+
+<input
+    id="firstPassword"
+    type="text"
+    placeholder="enter sequence"
+    autocomplete="off"
+    spellcheck="false"
+>
+
+<div class="cipher">
+A = 12 &nbsp; B = 13 &nbsp; C = 14 &nbsp; ... 
+</div>
+
+<br>
+
+<button onclick="enterNihilos()">ENTER</button>
+
+<p id="firstMessage" class="message"></p>
+
+</section>
+
+
+<!-- NIHILOS: THE DISTRACTION -->
+<section id="nihilos" class="screen">
+
+<div class="small">ARCHIVE 002</div>
+
+<h1>NIHILOS</h1>
+
+<hr>
+
+<p>
+There is nothing here.
+
+There has never been anything here.
+
+You have reached the end of the inquiry.
+There is no further correspondence.
+There is no additional record.
+</p>
+
+<p class="small">ALL RECORDS ACCOUNTED FOR.</p>
+
+<hr>
+
+<div class="small">PASSWORDS</div>
+
+<p>
+NULL<br>
+VOID<br>
+NIL<br>
+ABSENCE
+</p>
+
+<hr>
+
+<label class="small" for="mann">MANN</label>
+
+<input
+    id="mann"
+    type="text"
+    placeholder="nothing"
+    autocomplete="off"
+    spellcheck="false"
+>
+
+<button onclick="enterMann()">↳</button>
+
+<p id="mannMessage" class="message"></p>
+
+<footer>
+THE RECORD IS INCOMPLETE.
+</footer>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="screen">
+
+<div class="small">ARCHIVE 003 · RESTRICTED</div>
+
+<h1>THE INTERVAL</h1>
+
+<hr>
+
+<p>
+You were not supposed to arrive here.
+</p>
+
+<p>
+The next record has not yet been released.
+</p>
+
+<div id="timer" class="count">-- : -- : --</div>
+
+<p class="small" id="targetText">
+THE RECORD REMAINS SEALED.
+</p>
+
+<footer>
+IUDICIUM · THE PARADOXIST
+</footer>
+
+</section>
+
+</main>
+
+<script>
+
+// The four deliberately inserted letters:
+// A, A, I, A
+
+const hiddenLetters = ["A", "A", "I", "A"];
+
+// A = 12, B = 13 ... Z = 37
+
+const secretCode = hiddenLetters
+    .map(letter => letter.charCodeAt(0) - 65 + 12)
+    .join("");
+
+// First gate: enter NIHILOS
+
+function enterNihilos() {
+
+    const entered =
+        document.getElementById("firstPassword").value.trim();
+
+    if (entered === secretCode) {
+        showScreen("nihilos");
+    } else {
+        document.getElementById("firstMessage").textContent =
+            "The sequence is incorrect.";
+    }
+}
+
+// Second gate: find the tiny MANN field
+
+function enterMann() {
+
+    const entered =
+        document.getElementById("mann").value.trim();
+
+    if (entered === secretCode) {
+        showScreen("countdown");
+        startCountdown();
+    } else {
+        document.getElementById("mannMessage").textContent =
+            "Nothing happens.";
+    }
+}
+
+// Switch between sections
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+// COUNTDOWN
+// Change this date to your chosen reveal date.
+// Current example: 12 December 2027, 12:12 IST.
+
+const targetDate = new Date(
+    "2027-12-12T12:12:12+05:30"
+).getTime();
+
+let countdownInterval;
+
+function startCountdown() {
+
+    clearInterval(countdownInterval);
+
+    function updateTimer() {
+
+        const distance = targetDate - Date.now();
+
+        if (distance <= 0) {
+            document.getElementById("timer").textContent =
+                "00 : 00 : 00";
+
+            document.getElementById("targetText").textContent =
+                "THE INTERVAL HAS ENDED.";
+
+            clearInterval(countdownInterval);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+            (distance / (1000 * 60 * 60)) % 24
+        );
+        const minutes = Math.floor(
+            (distance / (1000 * 60)) % 60
+        );
+        const seconds = Math.floor(
+            (distance / 1000) % 60
+        );
+
+        document.getElementById("timer").textContent =
+            `${days}d ${String(hours).padStart(2,"0")} : ${String(minutes).padStart(2,"0")} : ${String(seconds).padStart(2,"0")}`;
+    }
+
+    updateTimer();
+    countdownInterval = setInterval(updateTimer, 1000);
+}
+
+</script>
+
 </body>
 </html>
+
