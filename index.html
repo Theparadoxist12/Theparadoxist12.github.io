@@ -273,7 +273,7 @@ THE RECORD REMAINS SEALED.
 
 <br>
 
-<button onclick="showScreen('record003')">
+<button onclick="assignFile()">
 OPEN RECORD 003
 </button>
 
@@ -284,20 +284,142 @@ OPEN RECORD 003
 </section>
 
 
-<!-- RECORD 003 -->
-<section id="record003" class="screen">
+<!-- FILE 003A -->
+<section id="file003A" class="screen">
 
-<div class="small">IUDICIUM ARCHIVE</div>
-<h1>THE WITNESS</h1>
+<div class="small">IUDICIUM ARCHIVE · 003A</div>
+<h1>THE COGNITIST</h1>
 
 <p class="small">
-DOCUMENT 003 · CLASSIFICATION: UNDETERMINED
+DOCUMENT 003A · CLASSIFICATION: RESTRICTED
 </p>
 
 <hr>
 
 <p>
-Three statements have been recovered.
+This file has been assigned to you.
+
+The contents have been separated
+from the original archive.
+
+One witness has been identified.
+One account has been preserved.
+</p>
+
+<p class="small">SUBJECT COUNT: 01</p>
+
+<hr>
+
+<button onclick="showScreen('witness003A')">
+OPEN WITNESS RECORD
+</button>
+
+<footer>IUDICIUM · ARCHIVE 003A</footer>
+
+</section>
+
+
+<!-- FILE 003B -->
+<section id="file003B" class="screen">
+
+<div class="small">IUDICIUM ARCHIVE · 003B</div>
+<h1>THE ALTRUIST</h1>
+
+<p class="small">
+DOCUMENT 003B · CLASSIFICATION: RESTRICTED
+</p>
+
+<hr>
+
+<p>
+This file has been assigned to you.
+
+The contents have been separated
+from the original archive.
+
+Two witnesses have been identified.
+Their accounts have been preserved.
+</p>
+
+<p class="small">SUBJECT COUNT: 02</p>
+
+<hr>
+
+<button onclick="showScreen('witness003B')">
+OPEN WITNESS RECORD
+</button>
+
+<footer>IUDICIUM · ARCHIVE 003B</footer>
+
+</section>
+
+
+<!-- WITNESS RECORD 003A -->
+<section id="witness003A" class="screen">
+
+<div class="small">IUDICIUM ARCHIVE · 003A</div>
+<h1>THE WITNESS</h1>
+
+<p class="small">
+DOCUMENT 003A · SUBJECT COUNT: 01
+</p>
+
+<hr>
+
+<p>
+One statement has been recovered.
+Its origin remains uncertain.
+Its contents, however, have been preserved.
+</p>
+
+<div class="record">
+
+<div class="account">
+<div class="small">ACCOUNT A</div>
+<p>
+The witness remembers entering an empty room.
+No one was present.
+The witness insists this is the only version
+of events that can be recalled.
+</p>
+</div>
+
+</div>
+
+<hr>
+
+<p>
+The account bears a signature.
+The date has not been verified.
+</p>
+
+<div class="record-end">
+<h2>WHO WAS THE WITNESS?</h2>
+<p class="small">END OF RECORD 003A</p>
+</div>
+
+<footer>
+IUDICIUM · THE PARADOXIST<br>
+ARCHIVE STATUS: OPEN
+</footer>
+
+</section>
+
+
+<!-- WITNESS RECORD 003B -->
+<section id="witness003B" class="screen">
+
+<div class="small">IUDICIUM ARCHIVE · 003B</div>
+<h1>THE WITNESS</h1>
+
+<p class="small">
+DOCUMENT 003B · SUBJECT COUNT: 02
+</p>
+
+<hr>
+
+<p>
+Two statements have been recovered.
 Their origins remain uncertain.
 Their contents, however, have been preserved.
 </p>
@@ -306,33 +428,39 @@ Their contents, however, have been preserved.
 
 <div class="account">
 <div class="small">ACCOUNT A</div>
-<p>The witness remembers entering an empty room.</p>
+<p>
+The first witness remembers finding someone
+already inside the room.
+The room was not empty.
+The witness refuses to elaborate.
+</p>
 </div>
 
 <hr>
 
 <div class="account">
 <div class="small">ACCOUNT B</div>
-<p>The witness remembers finding someone already inside.</p>
+<p>
+The second witness insists that neither event
+occurred.
+There was no room.
+There was no entry.
+There was no one to find.
+</p>
+</div>
+
 </div>
 
 <hr>
 
-<div class="account">
-<div class="small">ACCOUNT C</div>
-<p>The witness insists that neither event occurred.</p>
-</div>
-
-</div>
-
-<hr>
-
-<p>All three accounts bear the same signature.</p>
-<p>All three are dated differently.</p>
+<p>
+Both accounts bear different signatures.
+Both are dated differently.
+</p>
 
 <div class="record-end">
 <h2>WHO WAS THE WITNESS?</h2>
-<p class="small">END OF RECORD 003</p>
+<p class="small">END OF RECORD 003B</p>
 </div>
 
 <footer>
@@ -396,9 +524,34 @@ function showScreen(id) {
 }
 
 
+// RANDOM FILE ASSIGNMENT
+function assignFile() {
+    let assignment = null;
+
+    try {
+        assignment = localStorage.getItem("iudicium_file");
+
+        if (assignment !== "003A" && assignment !== "003B") {
+            assignment = Math.random() < 0.5 ? "003A" : "003B";
+            localStorage.setItem("iudicium_file", assignment);
+        }
+    } catch (error) {
+        // If browser storage is unavailable,
+        // assign a file for this visit only.
+        assignment = Math.random() < 0.5 ? "003A" : "003B";
+    }
+
+    if (assignment === "003A") {
+        showScreen("file003A");
+    } else {
+        showScreen("file003B");
+    }
+}
+
+
 // TEMPORARY TEST DATE
 // This makes the countdown expire immediately.
-// Restore the real date after testing.
+// Preserve this expression until the live date is explicitly chosen.
 
 const targetDate = Date.now() - 1000;
 
