@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,7 +108,6 @@ button:hover {
         transform: translateY(12px);
         filter: blur(3px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -121,12 +121,32 @@ button:hover {
         transform: translateY(0);
         filter: blur(0);
     }
-
     to {
         opacity: 0;
         transform: translateY(-8px);
         filter: blur(3px);
     }
+}
+
+/* SOUND CONTROL */
+
+#soundControl {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 1000;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 9px 12px;
+    color: #80786e;
+    border-color: #39363a;
+    background: rgba(16,16,20,0.85);
+}
+
+#soundControl:hover {
+    color: #ded8ce;
+    border-color: #80786e;
+    background: #101014;
 }
 
 .cipher {
@@ -174,7 +194,6 @@ button:hover {
 }
 
 .record { margin-top: 45px; }
-
 .account { margin: 35px 0; }
 
 .record-end {
@@ -190,11 +209,22 @@ footer {
     letter-spacing: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cipher, .release {
-        animation: none;
+@media (max-width: 600px) {
+    main {
+        margin: 55px auto;
+        padding: 24px;
     }
 
+    h1 { font-size: 31px; }
+
+    .count {
+        font-size: 27px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cipher, .release,
     .screen.entering,
     .screen.leaving {
         animation: none;
@@ -204,9 +234,17 @@ footer {
 </head>
 
 <body>
+
+<button id="soundControl"
+        onclick="toggleSound()"
+        aria-label="Toggle sound">
+    SOUND: ON
+</button>
+
 <main>
 
 <!-- FIRST PAGE -->
+
 <section id="opening" class="screen active">
 
 <div class="small">THE PARADOXIST PRESENTS</div>
@@ -236,7 +274,8 @@ we do not yet understand.
 <label class="small" for="firstPassword">PASSWORD</label>
 
 <input id="firstPassword" type="text"
-placeholder="enter sequence" autocomplete="off"
+placeholder="enter sequence"
+autocomplete="off"
 spellcheck="false">
 
 <div class="cipher">
@@ -246,12 +285,14 @@ A = 12 &nbsp; B = 13 &nbsp; C = 14 &nbsp; ...
 <br>
 
 <button onclick="enterNihilos()">ENTER</button>
+
 <p id="firstMessage" class="message"></p>
 
 </section>
 
 
 <!-- NIHILOS -->
+
 <section id="nihilos" class="screen">
 
 <div class="small">ARCHIVE 002</div>
@@ -287,7 +328,8 @@ ABSENCE
 <label class="small" for="mann">MANN</label>
 
 <input id="mann" type="text"
-placeholder="nothing" autocomplete="off"
+placeholder="nothing"
+autocomplete="off"
 spellcheck="false">
 
 <button onclick="enterMann()">↳</button>
@@ -300,6 +342,7 @@ spellcheck="false">
 
 
 <!-- COUNTDOWN -->
+
 <section id="countdown" class="screen">
 
 <div class="small">ARCHIVE 003 · RESTRICTED</div>
@@ -340,6 +383,7 @@ OPEN RECORD 003
 
 
 <!-- FILE 003A -->
+
 <section id="file003A" class="screen">
 
 <div class="small">IUDICIUM ARCHIVE · 003A</div>
@@ -375,6 +419,7 @@ OPEN WITNESS RECORD
 
 
 <!-- FILE 003B -->
+
 <section id="file003B" class="screen">
 
 <div class="small">IUDICIUM ARCHIVE · 003B</div>
@@ -410,6 +455,7 @@ OPEN WITNESS RECORD
 
 
 <!-- WITNESS RECORD 003A -->
+
 <section id="witness003A" class="screen">
 
 <div class="small">IUDICIUM ARCHIVE · 003A</div>
@@ -431,14 +477,15 @@ Its contents, however, have been preserved.
 
 <div class="account">
 <div class="small">ACCOUNT A</div>
+
 <p>
 The witness remembers entering an empty room.
 No one was present.
 The witness insists this is the only version
 of events that can be recalled.
 </p>
-</div>
 
+</div>
 </div>
 
 <hr>
@@ -462,6 +509,7 @@ ARCHIVE STATUS: OPEN
 
 
 <!-- WITNESS RECORD 003B -->
+
 <section id="witness003B" class="screen">
 
 <div class="small">IUDICIUM ARCHIVE · 003B</div>
@@ -483,6 +531,7 @@ Their contents, however, have been preserved.
 
 <div class="account">
 <div class="small">ACCOUNT A</div>
+
 <p>
 The first witness remembers finding someone
 already inside the room.
@@ -495,6 +544,7 @@ The witness refuses to elaborate.
 
 <div class="account">
 <div class="small">ACCOUNT B</div>
+
 <p>
 The second witness insists that neither event
 occurred.
@@ -530,16 +580,19 @@ ARCHIVE STATUS: OPEN
 
 <script>
 
+/* =================================
+   PASSWORD SYSTEM
+================================= */
+
 // Hidden letters: A, A, I, A
+
 const hiddenLetters = ["A", "A", "I", "A"];
 
-// A = 12, B = 13 ... Z = 37
 const secretCode = hiddenLetters
     .map(letter => letter.charCodeAt(0) - 65 + 12)
     .join("");
 
 
-// FIRST GATE
 function enterNihilos() {
     const entered =
         document.getElementById("firstPassword").value.trim();
@@ -553,7 +606,6 @@ function enterNihilos() {
 }
 
 
-// SECOND GATE
 function enterMann() {
     const entered =
         document.getElementById("mann").value.trim();
@@ -568,7 +620,9 @@ function enterMann() {
 }
 
 
-// SCREEN SWITCHING WITH TRANSITIONS
+/* =================================
+   SCREEN TRANSITIONS
+================================= */
 
 let transitionInProgress = false;
 
@@ -599,35 +653,47 @@ function showScreen(id) {
         }
 
         nextScreen.style.display = "block";
+
         nextScreen.classList.add("active", "entering");
 
         window.scrollTo(0, 0);
 
         setTimeout(() => {
+
             nextScreen.classList.remove("entering");
             transitionInProgress = false;
+
+            startAudioForScreen(id);
+
         }, 1100);
 
     }, 700);
 }
 
 
-// RANDOM FILE ASSIGNMENT
+/* =================================
+   RANDOM FILE ASSIGNMENT
+================================= */
 
 function assignFile() {
+
     let assignment = null;
 
     try {
         assignment = localStorage.getItem("iudicium_file");
 
         if (assignment !== "003A" && assignment !== "003B") {
-            assignment = Math.random() < 0.5 ? "003A" : "003B";
+
+            assignment =
+                Math.random() < 0.5 ? "003A" : "003B";
+
             localStorage.setItem("iudicium_file", assignment);
         }
+
     } catch (error) {
-        // If browser storage is unavailable,
-        // assign a file for this visit only.
-        assignment = Math.random() < 0.5 ? "003A" : "003B";
+
+        assignment =
+            Math.random() < 0.5 ? "003A" : "003B";
     }
 
     if (assignment === "003A") {
@@ -638,15 +704,20 @@ function assignFile() {
 }
 
 
+/* =================================
+   COUNTDOWN
+================================= */
+
 // TEMPORARY TEST DATE
+// DO NOT CHANGE THE TIMELINE HERE.
 // This makes the countdown expire immediately.
-// Preserve this expression until the live date is explicitly chosen.
 
 const targetDate = Date.now() - 1000;
 
 let countdownInterval;
 
 function releaseRecord() {
+
     document.getElementById("timer").style.display = "none";
 
     document.getElementById("targetText").textContent =
@@ -659,9 +730,11 @@ function releaseRecord() {
 
 
 function startCountdown() {
+
     clearInterval(countdownInterval);
 
     function updateTimer() {
+
         const distance = targetDate - Date.now();
 
         if (distance <= 0) {
@@ -690,8 +763,464 @@ function startCountdown() {
     }
 
     updateTimer();
+
     countdownInterval = setInterval(updateTimer, 1000);
 }
+
+
+/* =================================
+   AUDIO SYSTEM
+================================= */
+
+let audioContext = null;
+let masterGain = null;
+
+let audioEnabled = true;
+let audioUnlocked = false;
+
+let audioScene = "opening";
+
+let pianoInterval = null;
+let noiseInterval = null;
+
+let activeSources = [];
+
+let noiseSource = null;
+let noiseGain = null;
+
+let lastVoiceScene = false;
+
+
+/* CREATE AUDIO CONTEXT */
+
+function createAudioContext() {
+
+    if (audioContext) return;
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+        audioEnabled = false;
+        return;
+    }
+
+    audioContext = new AudioContextClass();
+
+    masterGain = audioContext.createGain();
+
+    masterGain.gain.value = 0.65;
+
+    masterGain.connect(audioContext.destination);
+}
+
+
+/* UNLOCK AUDIO AFTER INTERACTION */
+
+async function unlockAudio() {
+
+    if (!audioEnabled) return;
+
+    createAudioContext();
+
+    if (!audioContext) return;
+
+    try {
+
+        if (audioContext.state === "suspended") {
+            await audioContext.resume();
+        }
+
+        audioUnlocked = audioContext.state === "running";
+
+        if (audioUnlocked) {
+            startAudioForScreen(audioScene);
+        }
+
+    } catch (error) {
+        console.log("Audio unavailable.");
+    }
+}
+
+
+/* FIRST INTERACTION */
+
+document.addEventListener("pointerdown", function() {
+    unlockAudio();
+}, { once: true });
+
+document.addEventListener("keydown", function() {
+    unlockAudio();
+}, { once: true });
+
+
+/* STOP EXISTING AUDIO */
+
+function stopSceneAudio() {
+
+    clearInterval(pianoInterval);
+    clearInterval(noiseInterval);
+
+    pianoInterval = null;
+    noiseInterval = null;
+
+    if (window.speechSynthesis) {
+        speechSynthesis.cancel();
+    }
+
+    activeSources.forEach(source => {
+        try {
+            source.stop();
+        } catch (error) {}
+    });
+
+    activeSources = [];
+
+    if (noiseSource) {
+        try {
+            noiseSource.stop();
+        } catch (error) {}
+        noiseSource = null;
+    }
+
+    noiseGain = null;
+}
+
+
+/* FADE MASTER VOLUME */
+
+function setMasterVolume(volume, duration = 1) {
+
+    if (!audioContext || !masterGain) return;
+
+    const now = audioContext.currentTime;
+
+    masterGain.gain.cancelScheduledValues(now);
+
+    masterGain.gain.setValueAtTime(
+        masterGain.gain.value,
+        now
+    );
+
+    masterGain.gain.linearRampToValueAtTime(
+        volume,
+        now + duration
+    );
+}
+
+
+/* =================================
+   OPENING: ORIGINAL PIANO AMBIENCE
+================================= */
+
+function playPianoNote(frequency, duration) {
+
+    if (!audioContext || !audioUnlocked || !audioEnabled) return;
+
+    const oscillator = audioContext.createOscillator();
+
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.035,
+        audioContext.currentTime + 0.35
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(masterGain);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration + 0.1);
+
+    activeSources.push(oscillator);
+
+    oscillator.onended = () => {
+        activeSources = activeSources.filter(
+            source => source !== oscillator
+        );
+    };
+}
+
+
+function startPiano() {
+
+    if (!audioUnlocked || !audioEnabled) return;
+
+    // Original, gentle ambient motif.
+    // Not a reproduction of an existing composition.
+
+    const notes = [
+        261.63,
+        329.63,
+        392.00,
+        329.63,
+        293.66,
+        349.23,
+        440.00,
+        349.23
+    ];
+
+    let index = 0;
+
+    playPianoNote(261.63, 4.5);
+
+    pianoInterval = setInterval(() => {
+
+        if (!audioEnabled) return;
+
+        playPianoNote(notes[index], 4.2);
+
+        index = (index + 1) % notes.length;
+
+    }, 2400);
+}
+
+
+/* =================================
+   NIHILOS: WHITE NOISE
+================================= */
+
+function startWhiteNoise() {
+
+    if (!audioUnlocked || !audioEnabled) return;
+
+    const bufferSize = audioContext.sampleRate * 3;
+
+    const buffer = audioContext.createBuffer(
+        1,
+        bufferSize,
+        audioContext.sampleRate
+    );
+
+    const channel = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+        channel[i] = Math.random() * 2 - 1;
+    }
+
+    noiseSource = audioContext.createBufferSource();
+
+    noiseSource.buffer = buffer;
+    noiseSource.loop = true;
+
+    noiseGain = audioContext.createGain();
+
+    noiseGain.gain.value = 0.003;
+
+    const filter = audioContext.createBiquadFilter();
+
+    filter.type = "lowpass";
+    filter.frequency.value = 3500;
+
+    noiseSource.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+
+    noiseSource.start();
+
+    // Every 12 beats, the noise swells and recedes.
+
+    const beatDuration = 550;
+    const intervalDuration = beatDuration * 12;
+
+    noiseInterval = setInterval(() => {
+
+        if (!audioEnabled || !noiseGain) return;
+
+        const now = audioContext.currentTime;
+
+        noiseGain.gain.cancelScheduledValues(now);
+
+        noiseGain.gain.setValueAtTime(
+            noiseGain.gain.value,
+            now
+        );
+
+        noiseGain.gain.linearRampToValueAtTime(
+            0.018,
+            now + 2
+        );
+
+        noiseGain.gain.linearRampToValueAtTime(
+            0.003,
+            now + 5
+        );
+
+    }, intervalDuration);
+}
+
+
+/* =================================
+   COUNTDOWN: WHISPERED ANNOUNCEMENT
+================================= */
+
+function speakAnnouncement() {
+
+    if (!audioEnabled || !audioUnlocked) return;
+
+    if (!("speechSynthesis" in window)) return;
+
+    if (lastVoiceScene) return;
+
+    lastVoiceScene = true;
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(
+        "Congratulations on making it this far."
+    );
+
+    const voices = speechSynthesis.getVoices();
+
+    // Prefer a lower-pitched English voice where available.
+
+    const maleVoice = voices.find(voice =>
+        /male|david|daniel|james|mark|george/i.test(voice.name)
+    );
+
+    if (maleVoice) {
+        utterance.voice = maleVoice;
+    }
+
+    utterance.lang = "en-GB";
+    utterance.rate = 0.78;
+    utterance.pitch = 0.65;
+    utterance.volume = 0.28;
+
+    speechSynthesis.speak(utterance);
+}
+
+
+/* =================================
+   SCENE MANAGEMENT
+================================= */
+
+function startAudioForScreen(id) {
+
+    audioScene = id;
+
+    stopSceneAudio();
+
+    if (!audioEnabled || !audioUnlocked) return;
+
+    if (audioContext.state !== "running") return;
+
+    setMasterVolume(0.65, 0.8);
+
+    if (id === "opening") {
+
+        lastVoiceScene = false;
+        startPiano();
+
+    }
+
+    else if (id === "nihilos") {
+
+        lastVoiceScene = false;
+        startWhiteNoise();
+
+    }
+
+    else if (id === "countdown") {
+
+        speakAnnouncement();
+
+    }
+
+    else if (
+        id === "witness003A" ||
+        id === "witness003B"
+    ) {
+
+        // Absolute silence.
+        speechSynthesis.cancel();
+        setMasterVolume(0, 0.2);
+
+    }
+
+    else {
+
+        // No background sound in the intermediate records.
+        setMasterVolume(0, 0.2);
+
+    }
+}
+
+
+/* =================================
+   SOUND TOGGLE
+================================= */
+
+function toggleSound() {
+
+    audioEnabled = !audioEnabled;
+
+    const button = document.getElementById("soundControl");
+
+    button.textContent =
+        audioEnabled ? "SOUND: ON" : "SOUND: OFF";
+
+    if (audioEnabled) {
+
+        unlockAudio();
+
+    } else {
+
+        stopSceneAudio();
+
+        if (audioContext) {
+            setMasterVolume(0, 0.2);
+        }
+
+    }
+}
+
+
+/* =================================
+   INITIAL AUTOPLAY ATTEMPT
+================================= */
+
+// Try ambient music immediately.
+// If the browser blocks it, the first interaction
+// will attempt to unlock and start the correct scene.
+
+window.addEventListener("load", () => {
+
+    createAudioContext();
+
+    if (audioContext) {
+
+        audioContext.resume().then(() => {
+
+            if (audioContext.state === "running") {
+
+                audioUnlocked = true;
+                startAudioForScreen("opening");
+
+            }
+
+        }).catch(() => {
+            // Browser blocked autoplay.
+            // Audio will be attempted again after interaction.
+        });
+
+    }
+
+});
 
 </script>
 
