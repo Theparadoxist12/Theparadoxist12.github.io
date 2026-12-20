@@ -77,46 +77,55 @@ button:hover {
     color: #101014;
 }
 
-/* PAGE TRANSITIONS */
+/* SCREEN TRANSITIONS */
 
 .screen {
     display: none;
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
 }
 
 .screen.active {
     display: block;
-    animation: screenEnter 0.65s ease forwards;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.screen.entering {
+    animation: fadeIn 1.1s ease forwards;
 }
 
 .screen.leaving {
     display: block;
-    animation: screenExit 0.35s ease forwards;
+    animation: fadeOut 0.7s ease forwards;
     pointer-events: none;
 }
 
-@keyframes screenEnter {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(12px);
+        filter: blur(3px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
     }
 }
 
-@keyframes screenExit {
+@keyframes fadeOut {
     from {
         opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
     }
 
     to {
         opacity: 0;
-        transform: translateY(-5px);
+        transform: translateY(-8px);
+        filter: blur(3px);
     }
 }
 
@@ -186,11 +195,9 @@ footer {
         animation: none;
     }
 
-    .screen.active,
+    .screen.entering,
     .screen.leaving {
         animation: none;
-        opacity: 1;
-        transform: none;
     }
 }
 </style>
@@ -588,20 +595,20 @@ function showScreen(id) {
 
         if (currentScreen) {
             currentScreen.classList.remove("leaving");
+            currentScreen.style.display = "none";
         }
 
-        nextScreen.classList.add("active");
+        nextScreen.style.display = "block";
+        nextScreen.classList.add("active", "entering");
 
-        window.scrollTo({
-            top: 0,
-            behavior: "instant"
-        });
+        window.scrollTo(0, 0);
 
         setTimeout(() => {
+            nextScreen.classList.remove("entering");
             transitionInProgress = false;
-        }, 650);
+        }, 1100);
 
-    }, 350);
+    }, 700);
 }
 
 
