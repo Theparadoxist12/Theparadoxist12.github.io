@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -153,8 +154,8 @@ button:hover {
     letter-spacing: 4px;
     color: #b5a18a;
     animation: flicker 2.5s infinite;
-} 
-    
+}
+
 @keyframes flicker {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
@@ -575,3 +576,170 @@ ARCHIVE STATUS: OPEN
 </section>
 
 </main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SCREEN TRANSITIONS */
+
+let transitionLock = false;
+
+function showScreen(screenId) {
+    if (transitionLock) return;
+
+    const current = document.querySelector(".screen.active");
+    const next = document.getElementById(screenId);
+
+    if (!next || current === next) return;
+
+    transitionLock = true;
+
+    if (current) {
+        current.classList.remove("active", "entering");
+        current.classList.add("leaving");
+    }
+
+    setTimeout(() => {
+        if (current) {
+            current.classList.remove("leaving");
+        }
+
+        next.classList.add("active", "entering");
+
+        setTimeout(() => {
+            next.classList.remove("entering");
+            transitionLock = false;
+        }, 1100);
+
+    }, current ? 700 : 0);
+}
+
+
+/* FIRST PASSWORD */
+
+function enterNihilos() {
+    const input = document.getElementById("firstPassword");
+    const message = document.getElementById("firstMessage");
+
+    if (input.value.trim() === "12122012") {
+        message.textContent = "";
+        showScreen("nihilos");
+    } else {
+        message.textContent = "THE SEQUENCE IS INCORRECT.";
+        input.value = "";
+        input.focus();
+    }
+}
+
+
+/* SECOND PASSWORD */
+
+function enterMann() {
+    const input = document.getElementById("mann");
+    const message = document.getElementById("mannMessage");
+
+    if (input.value.trim().toUpperCase() === "MANN") {
+        message.textContent = "";
+        showScreen("countdown");
+        startCountdown();
+    } else {
+        message.textContent = "NOTHING HAS BEEN FOUND.";
+        input.value = "";
+        input.focus();
+    }
+}
+
+
+/* COUNTDOWN */
+
+let countdownInterval = null;
+
+function startCountdown() {
+    if (countdownInterval !== null) return;
+
+    const targetDate =
+        new Date("2027-12-12T12:12:12+05:30").getTime();
+
+    function updateTimer() {
+        const distance = targetDate - Date.now();
+
+        if (distance <= 0) {
+            document.getElementById("timer").textContent =
+                "00 : 00 : 00";
+
+            document.getElementById("targetText").textContent =
+                "THE INTERVAL HAS ENDED.";
+
+            document.getElementById("release").classList.add("visible");
+
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            return;
+        }
+
+        const days = Math.floor(
+            distance / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (distance / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (distance / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (distance / 1000) % 60
+        );
+
+        document.getElementById("timer").textContent =
+            `${days} : ${String(hours).padStart(2, "0")} : ${String(minutes).padStart(2, "0")} : ${String(seconds).padStart(2, "0")}`;
+    }
+
+    updateTimer();
+    countdownInterval = setInterval(updateTimer, 1000);
+}
+
+
+/* FILE ASSIGNMENT */
+
+function assignFile() {
+    const choice =
+        Math.random() < 0.5 ? "file003A" : "file003B";
+
+    showScreen(choice);
+}
+
+
+/* SOUND CONTROL */
+
+function toggleSound() {
+    const button = document.getElementById("soundControl");
+
+    const soundIsOn =
+        button.textContent.includes("ON");
+
+    button.textContent =
+        soundIsOn ? "SOUND: OFF" : "SOUND: ON";
+}
+
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("firstPassword")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") enterNihilos();
+    });
+
+document.getElementById("mann")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") enterMann();
+    });
+
+</script>
+
+</body>
+</html>
