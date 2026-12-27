@@ -578,8 +578,6 @@ ARCHIVE STATUS: OPEN
 </main>
 
 
-<!-- JAVASCRIPT -->
-
 <script>
 
 /* SCREEN TRANSITIONS */
@@ -617,7 +615,7 @@ function showScreen(screenId) {
 }
 
 
-/* FIRST PASSWORD */
+/* FIRST PASSWORD GATE */
 
 function enterNihilos() {
     const input = document.getElementById("firstPassword");
@@ -634,13 +632,13 @@ function enterNihilos() {
 }
 
 
-/* SECOND PASSWORD */
+/* SECOND PASSWORD GATE */
 
 function enterMann() {
     const input = document.getElementById("mann");
     const message = document.getElementById("mannMessage");
 
-    if (input.value.trim().toUpperCase() === "MANN") {
+    if (input.value.trim() === "12122012") {
         message.textContent = "";
         showScreen("countdown");
         startCountdown();
@@ -719,8 +717,7 @@ function assignFile() {
 function toggleSound() {
     const button = document.getElementById("soundControl");
 
-    const soundIsOn =
-        button.textContent.includes("ON");
+    const soundIsOn = button.textContent.includes("ON");
 
     button.textContent =
         soundIsOn ? "SOUND: OFF" : "SOUND: ON";
@@ -730,14 +727,14 @@ function toggleSound() {
 /* ENTER KEY SUPPORT */
 
 document.getElementById("firstPassword")
-    .addEventListener("keydown", function(event) {
-        if (event.key === "Enter") enterNihilos();
-    });
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") enterNihilos();
+});
 
 document.getElementById("mann")
-    .addEventListener("keydown", function(event) {
-        if (event.key === "Enter") enterMann();
-    });
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") enterMann();
+});
 
 </script>
 
